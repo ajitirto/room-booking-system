@@ -142,8 +142,9 @@ Semua response mengikuti envelope: `{ "success": true, "data": ..., "message": "
 # Backend (xUnit + FluentAssertions) — mencakup 6 critical collision test cases
 cd backend && dotnet test
 
-# Frontend (Vitest + React Testing Library)
-cd frontend && npm run test
+# E2E test 
+cd e2e && npm run test:ui
+
 ```
 
 ## Fitur Utama
