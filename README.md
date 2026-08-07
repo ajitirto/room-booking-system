@@ -18,12 +18,11 @@ room-booking-system/
 ├── frontend/                 # React + TypeScript + Vite
 │   └── src/
 │       ├── components/       # common/ + ui/ (design system)
-│       ├── features/         # auth, dashboard, bookings, calendar, rooms, users, departments
+│       ├── features/         # auth, dashboard, bookings, calendar, admin (approvals, rooms, users, departments, reports)
 │       ├── layouts/          # AuthenticatedLayout, PublicLayout
-│       ├── pages/            # routed pages
 │       ├── routes/           # route guards (RequireAuth, RequireAdmin)
 │       ├── services/         # axios API layer
-│       └── hooks/ types/ utils/ lib/
+│       └── lib/ types/ test/ assets/
 ├── backend/
 │   ├── RoomBooking.Api/      # ASP.NET Core Web API (layered architecture)
 │   │   ├── Controllers/
