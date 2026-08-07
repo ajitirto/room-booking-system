@@ -9,7 +9,7 @@ import {
 } from 'react'
 import { cn } from '../../lib/utils'
 
-const FieldIdContext = createContext<string | null>(null)
+export const FieldIdContext = createContext<string | null>(null)
 
 interface FieldWrapProps {
   label?: string
