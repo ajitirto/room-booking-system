@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: roombooking-postgres
+    environment:
+      POSTGRES_USER: roombooking
+      POSTGRES_PASSWORD: roombooking_dev_password
+      POSTGRES_DB: roombooking
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U roombooking -d roombooking"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: roombooking-backend
+    environment:
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=roombooking;Username=roombooking;Password=roombooking_dev_password
+      Jwt__Secret: CHANGE_ME_super_secret_key_at_least_32_chars_long_1234567890
+      Jwt__Issuer: RoomBookingApi
+      Jwt__Audience: RoomBookingFrontend
+      Jwt__ExpirationMinutes: "480"
+      Cors__AllowedOrigins: http://localhost:5173
+      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_ENVIRONMENT: Development
+    ports:
+      - "5000:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: roombooking-frontend
+    environment:
+      VITE_API_URL: http://localhost:5000/api/v1
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
